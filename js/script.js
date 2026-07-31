@@ -1,6 +1,6 @@
 // Assim que o WhatsApp profissional estiver pronto, coloque o número aqui
 // no formato DDI+DDD+número, sem espaços ou símbolos. Ex: "5561999998888"
-const WHATSAPP_NUMBER = "";
+const WHATSAPP_NUMBER = "5561981907881";
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -20,12 +20,15 @@ navLinks.querySelectorAll("a").forEach((link) => {
   });
 });
 
-// Botão de WhatsApp (só aparece se o número estiver configurado acima)
+// Botões de WhatsApp (só aparecem se o número estiver configurado acima)
 if (WHATSAPP_NUMBER) {
-  const whatsappBlock = document.getElementById("whatsappBlock");
-  const whatsappLink = document.getElementById("whatsappLink");
-  whatsappLink.href = `https://wa.me/${WHATSAPP_NUMBER}`;
-  whatsappBlock.hidden = false;
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}`;
+  document.querySelectorAll(".js-whatsapp-link").forEach((link) => {
+    link.href = whatsappUrl;
+  });
+  document.querySelectorAll(".js-whatsapp-show").forEach((el) => {
+    el.hidden = false;
+  });
 }
 
 // Formulário de contato -> abre o app de e-mail com a mensagem preenchida

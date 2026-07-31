@@ -39,6 +39,7 @@
 
   --font-brand: "Madhuban", "Segoe UI", Roboto, sans-serif;
   --container-width: 1120px;
+  --whatsapp: #25d366;
 }
 
 * { box-sizing: border-box; }
@@ -397,6 +398,37 @@ a { color: var(--azul); }
 .contact__details a { color: var(--bege); }
 .contact__details strong { display: block; margin-bottom: 4px; color: var(--bege); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
 
+/* ---------- WhatsApp ---------- */
+.whatsapp-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--whatsapp);
+  color: #fff;
+  transition: transform 0.15s ease;
+}
+.whatsapp-icon:hover { transform: translateY(-2px); }
+.site-footer .whatsapp-icon { margin-left: 4px; }
+
+.whatsapp-float {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--whatsapp);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  z-index: 200;
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   background: var(--cinza);
@@ -446,4 +478,5 @@ a { color: var(--azul); }
   }
   .nav__links.is-open { display: flex; }
   .nav__cta { align-self: flex-start; }
+  .whatsapp-float:not([hidden]) { display: flex; }
 }
