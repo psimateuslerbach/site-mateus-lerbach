@@ -14,7 +14,7 @@ from urllib.parse import quote
 RAIZ = Path(__file__).parent
 
 # ---------------------------------------------------------------- dados fixos
-BASE = "https://9n5bwsdysc-code.github.io/site-mateus-lerbach/"  # → "https://psimateuslerbach.com.br/"
+BASE = "https://psimateuslerbach.github.io/site-mateus-lerbach/"  # → "https://psimateuslerbach.com.br/"
 NOME = "Mateus Brandão Lerbach"
 CRP = "CRP 01/26219"
 EMAIL = "lerbachmateus@gmail.com"

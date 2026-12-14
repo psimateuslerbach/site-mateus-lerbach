@@ -11,10 +11,10 @@
 
 ## Páginas
 
-- [Psicanálise online](https://9n5bwsdysc-code.github.io/site-mateus-lerbach/psicanalise-online/): como funciona o atendimento por videochamada
-- [Presencial em Brasília](https://9n5bwsdysc-code.github.io/site-mateus-lerbach/psicologo-brasilia/): atendimento em consultório
-- [Homens e masculinidade](https://9n5bwsdysc-code.github.io/site-mateus-lerbach/terapia-para-homens/): campo de pesquisa e atuação
-- [Como funciona](https://9n5bwsdysc-code.github.io/site-mateus-lerbach/primeira-sessao/): do primeiro contato ao horário semanal
-- [Perguntas frequentes](https://9n5bwsdysc-code.github.io/site-mateus-lerbach/perguntas-frequentes/)
-- [Formação e trajetória](https://9n5bwsdysc-code.github.io/site-mateus-lerbach/sobre/)
-- [Textos](https://9n5bwsdysc-code.github.io/site-mateus-lerbach/textos/)
+- [Psicanálise online](https://psimateuslerbach.github.io/site-mateus-lerbach/psicanalise-online/): como funciona o atendimento por videochamada
+- [Presencial em Brasília](https://psimateuslerbach.github.io/site-mateus-lerbach/psicologo-brasilia/): atendimento em consultório
+- [Homens e masculinidade](https://psimateuslerbach.github.io/site-mateus-lerbach/terapia-para-homens/): campo de pesquisa e atuação
+- [Como funciona](https://psimateuslerbach.github.io/site-mateus-lerbach/primeira-sessao/): do primeiro contato ao horário semanal
+- [Perguntas frequentes](https://psimateuslerbach.github.io/site-mateus-lerbach/perguntas-frequentes/)
+- [Formação e trajetória](https://psimateuslerbach.github.io/site-mateus-lerbach/sobre/)
+- [Textos](https://psimateuslerbach.github.io/site-mateus-lerbach/textos/)
