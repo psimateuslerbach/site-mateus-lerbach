@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://psimateuslerbach.github.io/site-mateus-lerbach/sitemap.xml
+Sitemap: https://psimateuslerbach.com.br/sitemap.xml

@@ -4,9 +4,10 @@
 Uso:  python3 gerar.py
 Depois: conferir, commit e push (o GitHub Pages publica sozinho).
 
-Para trocar para o domínio próprio, mude BASE e crie o arquivo CNAME.
+O domínio próprio fica em BASE e no arquivo CNAME (não apagar).
 """
 import json
+import os
 from datetime import date
 from pathlib import Path
 from urllib.parse import quote
@@ -14,7 +15,7 @@ from urllib.parse import quote
 RAIZ = Path(__file__).parent
 
 # ---------------------------------------------------------------- dados fixos
-BASE = "https://psimateuslerbach.github.io/site-mateus-lerbach/"  # → "https://psimateuslerbach.com.br/"
+BASE = "https://psimateuslerbach.com.br/"
 NOME = "Mateus Brandão Lerbach"
 CRP = "CRP 01/26219"
 EMAIL = "lerbachmateus@gmail.com"
@@ -26,7 +27,9 @@ WHATS = "https://wa.me/5561981907881?text=" + quote(
 # No site aparece só "Liberty Mall, Asa Norte" (sem quadra, bloco nem sala).
 ENDERECO = {"rua": "Liberty Mall", "bairro": "Asa Norte", "cep": ""}
 HOJE = date.today().isoformat()
-VERSAO_CSS = "8"
+VERSAO_CSS = "9"
+# Código do Google Analytics (G-XXXXXXXXXX). Vazio = sem medição, sem aviso de cookies e sem página de privacidade.
+GA_ID = os.environ.get("GA_ID", "G-6FQVSS3L1G")
 
 APRESENTACAO = (
     "Mateus Brandão Lerbach é psicólogo (CRP 01/26219), com abordagem psicanalítica, "
@@ -99,6 +102,10 @@ def schema_base():
         "email": EMAIL,
         "telephone": FONE,
         "address": endereco,
+        "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "09:00", "closes": "19:00"},
         "areaServed": [{"@type": "Country", "name": "Brasil"},
                        {"@type": "City", "name": "Brasília"}],
         "founder": {"@id": BASE + "#mateus"},
@@ -168,6 +175,18 @@ def pagina(caminho, titulo, descricao, corpo, schema_extra=(), cta=True, data_mo
     </div>
   </section>""" if cta else ""
 
+    privacidade = f"""
+  <p class="site-footer__copy"><a href="{r}privacidade/">Privacidade</a> · <button type="button" class="link-button" id="cookiesRever">Rever cookies</button></p>""" if GA_ID else ""
+    aviso = f"""
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Posso usar cookies para medir as visitas ao site? <a href="{r}privacidade/">Saiba mais</a></p>
+  <div class="cookies__acoes">
+    <button type="button" class="btn btn--cookies" data-cookies="nao">Recusar</button>
+    <button type="button" class="btn btn--cookies" data-cookies="sim">Aceitar</button>
+  </div>
+</div>
+""" if GA_ID else ""
+
     html = f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -190,7 +209,7 @@ def pagina(caminho, titulo, descricao, corpo, schema_extra=(), cta=True, data_mo
 {ld}
 </script>
 </head>
-<body>
+<body{f' data-ga="{GA_ID}"' if GA_ID else ""}>
 
 <header class="site-header">
   <nav class="nav container" aria-label="Principal">
@@ -231,13 +250,13 @@ def pagina(caminho, titulo, descricao, corpo, schema_extra=(), cta=True, data_mo
       <p class="site-footer__small">Em situação de crise ou risco, procure o CVV (ligue 188, 24h) ou o SAMU (192).</p>
     </div>
   </div>
-  <p class="site-footer__copy">&copy; <span id="year">{date.today().year}</span> Mateus Lerbach · Psicólogo · {CRP}</p>
+  <p class="site-footer__copy">&copy; <span id="year">{date.today().year}</span> Mateus Lerbach · Psicólogo · {CRP}</p>{privacidade}
 </footer>
 
 <a href="{WHATS}" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
   {ICONE_WHATS.format(t=28)}
 </a>
-
+{aviso}
 <script src="{r}js/script.js?v={VERSAO_CSS}"></script>
 </body>
 </html>
@@ -476,7 +495,8 @@ PAGINAS.append(pagina(
   <section class="section">
     <div class="container prose">
       <h2>Como funciona</h2>
-      <p>Combinamos um horário fixo na semana, que passa a ser seu. No horário, a sessão
+      <p>Atendo de segunda a sexta, das 9h às 19h, com hora marcada.</p>
+      <p>Combinamos pelo WhatsApp um horário fixo na semana, que passa a ser seu. No horário, a sessão
       acontece por videochamada, numa plataforma que combinamos na primeira sessão.
       Os horários são sempre no horário de Brasília, o que ajusto com você se estiver
       em outro fuso.</p>
@@ -526,7 +546,7 @@ else:
     onde = "<p>O consultório fica em Brasília (DF). O endereço completo é enviado quando combinamos a primeira sessão.</p>"
 PAGINAS.append(pagina(
     "psicologo-brasilia/",
-    "Psicólogo psicanalista em Brasília (DF) | Mateus Lerbach",
+    "Psicólogo em Brasília (DF), abordagem psicanalítica | Mateus Lerbach",
     "Atendimento psicológico presencial em Brasília (DF), com abordagem psicanalítica, para adolescentes e adultos. "
     "Sessões semanais em consultório. Mateus Lerbach, psicólogo, CRP 01/26219.",
     topo("Atendimento presencial", "Psicanálise em consultório, em Brasília",
@@ -538,6 +558,7 @@ PAGINAS.append(pagina(
       {onde}
 
       <h2>Como é o atendimento</h2>
+      <p>Atendo de segunda a sexta, das 9h às 19h, com hora marcada.</p>
       <p>Combinamos um horário fixo por semana. Cada sessão dura até 50 minutos. Não
       há roteiro nem tarefas: você fala do que quiser, do jeito que puder, e o trabalho
       vai se construindo a partir disso.</p>
@@ -901,6 +922,35 @@ PAGINAS.append(pagina(
   </section>""",
 ))
 
+# ---- Privacidade (só existe quando há medição)
+if GA_ID:
+    PAGINAS.append(pagina(
+        "privacidade/",
+        "Privacidade | Mateus Lerbach, Psicólogo",
+        "Quais dados este site usa, para quê e como recusar. Mateus Lerbach, psicólogo (CRP 01/26219).",
+        topo("Privacidade", "Privacidade", "Quais dados este site usa, para quê e como recusar.") + f"""
+  <section class="section">
+    <div class="container prose">
+      <h2>O que o site mede</h2>
+      <p>Se você aceitar os cookies, uso o Google Analytics para saber quantas pessoas visitam o site, quais
+      páginas abrem, se vieram de um anúncio e se clicaram no botão do WhatsApp. Esses dados ajudam
+      a entender se o site está sendo encontrado.</p>
+      <p>Se você recusar, o Google Analytics não é carregado, e o site funciona do mesmo jeito.</p>
+      <h2>O que o site não faz</h2>
+      <p>Não envio ao Google seu nome, seu telefone, seu e-mail nem o que você escreve. Também não uso
+      a sua visita para mostrar anúncios a você em outros sites.</p>
+      <h2>Formulário e WhatsApp</h2>
+      <p>O formulário da página inicial apenas abre o seu aplicativo de e-mail, e nada fica guardado no site. As
+      conversas por WhatsApp e e-mail seguem também as regras desses serviços. Por isso, sugiro não contar
+      detalhes pessoais por mensagem: isso fica para a sessão.</p>
+      <h2>Seus direitos</h2>
+      <p>Você pode mudar de ideia a qualquer momento no link “Rever cookies”, no fim da página. Para perguntar sobre
+      seus dados ou pedir que sejam apagados, como prevê a Lei Geral de Proteção de Dados (LGPD), escreva para
+      <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+      <p class="byline">Responsável: {NOME}, psicólogo, {CRP}.</p>
+    </div>
+  </section>""", cta=False))
+
 # ---------------------------------------------------------------- arquivos de busca
 mapa = "\n".join(
     f"  <url><loc>{BASE}{c}</loc><lastmod>{d}</lastmod></url>" for c, d in PAGINAS)
@@ -921,6 +971,7 @@ mapa = "\n".join(
 - Abordagem: psicanalítica. Sessões semanais de até 50 minutos.
 - Público: adolescentes (a partir de 14 anos) e adultos, de todos os gêneros. Para menores de 18 anos, com autorização de responsável.
 - Modalidades: online por videochamada para todo o Brasil; presencial em Brasília (DF), no Liberty Mall, Asa Norte.
+- Horário: segunda a sexta, das 9h às 19h (Brasília), com hora marcada.
 - Atendimento particular (sem convênio). Recibo para Imposto de Renda e para o paciente pedir reembolso ao próprio plano de saúde (o pedido é responsabilidade do paciente).
 - Campo de pesquisa: psicoterapia, gênero e masculinidades (dissertação sobre psicoterapia com homens adultos).
 - Contato: WhatsApp (61) 98190-7881 · {EMAIL} · Instagram @psimateuslerbach
