@@ -1,0 +1,20 @@
+# Mateus Lerbach | Psicólogo
+
+> Mateus Brandão Lerbach é psicólogo (CRP 01/26219), com abordagem psicanalítica, professor universitário, mestre em Psicologia pelo UniCEUB e em percurso de formação na Associação Lacaniana de Brasília. Atende adolescentes e adultos online em todo o Brasil e presencialmente em Brasília (DF).
+
+- Abordagem: psicanalítica. Sessões semanais de até 50 minutos.
+- Público: adolescentes (a partir de 14 anos) e adultos, de todos os gêneros. Para menores de 18 anos, com autorização de responsável.
+- Modalidades: online por videochamada para todo o Brasil; presencial em Brasília (DF), no Liberty Mall, Asa Norte.
+- Atendimento particular (sem convênio). Recibo para Imposto de Renda e para o paciente pedir reembolso ao próprio plano de saúde (o pedido é responsabilidade do paciente).
+- Campo de pesquisa: psicoterapia, gênero e masculinidades (dissertação sobre psicoterapia com homens adultos).
+- Contato: WhatsApp (61) 98190-7881 · lerbachmateus@gmail.com · Instagram @psimateuslerbach
+
+## Páginas
+
+- [Psicanálise online](https://9n5bwsdysc-code.github.io/site-mateus-lerbach/psicanalise-online/): como funciona o atendimento por videochamada
+- [Presencial em Brasília](https://9n5bwsdysc-code.github.io/site-mateus-lerbach/psicologo-brasilia/): atendimento em consultório
+- [Homens e masculinidade](https://9n5bwsdysc-code.github.io/site-mateus-lerbach/terapia-para-homens/): campo de pesquisa e atuação
+- [Como funciona](https://9n5bwsdysc-code.github.io/site-mateus-lerbach/primeira-sessao/): do primeiro contato ao horário semanal
+- [Perguntas frequentes](https://9n5bwsdysc-code.github.io/site-mateus-lerbach/perguntas-frequentes/)
+- [Formação e trajetória](https://9n5bwsdysc-code.github.io/site-mateus-lerbach/sobre/)
+- [Textos](https://9n5bwsdysc-code.github.io/site-mateus-lerbach/textos/)
