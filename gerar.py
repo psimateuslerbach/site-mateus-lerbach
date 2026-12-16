@@ -549,9 +549,10 @@ PAGINAS.append(pagina(
     "Psicólogo em Brasília (DF), abordagem psicanalítica | Mateus Lerbach",
     "Atendimento psicológico presencial em Brasília (DF), com abordagem psicanalítica, para adolescentes e adultos. "
     "Sessões semanais em consultório. Mateus Lerbach, psicólogo, CRP 01/26219.",
-    topo("Atendimento presencial", "Psicanálise em consultório, em Brasília",
+    topo("Atendimento presencial", "Psicólogo em Brasília, com abordagem psicanalítica",
          "Para quem prefere o encontro na mesma sala. Sessões semanais de até 50 minutos, "
-         "com abordagem psicanalítica, para adolescentes e adultos.") + f"""
+         "com abordagem psicanalítica, para adolescentes e adultos. Atendimento particular, "
+         "com recibo para pedir reembolso ao plano de saúde, se o seu contrato permitir.") + f"""
   <section class="section">
     <div class="container prose">
       <h2>Onde</h2>
