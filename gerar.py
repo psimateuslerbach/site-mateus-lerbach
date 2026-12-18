@@ -19,9 +19,9 @@ BASE = "https://psimateuslerbach.com.br/"
 NOME = "Mateus Brandão Lerbach"
 CRP = "CRP 01/26219"
 EMAIL = "lerbachmateus@gmail.com"
-FONE = "+55 61 98190-7881"
+FONE = "+55 61 99295-4498"
 INSTAGRAM = "https://www.instagram.com/psimateuslerbach/"
-WHATS = "https://wa.me/5561981907881?text=" + quote(
+WHATS = "https://wa.me/5561992954498?text=" + quote(
     "Olá, Mateus. Vi seu site e gostaria de conversar sobre atendimento."
 )
 # No site aparece só "Liberty Mall, Asa Norte" (sem quadra, bloco nem sala).
@@ -747,7 +747,7 @@ FAQ = [
      "Sim. O sigilo é um dever ético do psicólogo, previsto no Código de Ética Profissional. As sessões "
      "online não são gravadas e nada é compartilhado sem a sua autorização, salvo nas exceções previstas em lei."),
     ("Como faço para agendar?",
-     "Mande uma mensagem pelo WhatsApp (61) 98190-7881 ou pelo e-mail lerbachmateus@gmail.com. "
+     "Mande uma mensagem pelo WhatsApp (61) 99295-4498 ou pelo e-mail lerbachmateus@gmail.com. "
      "Respondo com horários disponíveis, valor e como funciona a primeira sessão."),
     ("E se eu estiver em crise agora?",
      "Psicoterapia não é um serviço de urgência. Em situação de risco, ligue para o CVV (188, gratuito, 24 horas) "
@@ -975,7 +975,7 @@ mapa = "\n".join(
 - Horário: segunda a sexta, das 9h às 19h (Brasília), com hora marcada.
 - Atendimento particular (sem convênio). Recibo para Imposto de Renda e para o paciente pedir reembolso ao próprio plano de saúde (o pedido é responsabilidade do paciente).
 - Campo de pesquisa: psicoterapia, gênero e masculinidades (dissertação sobre psicoterapia com homens adultos).
-- Contato: WhatsApp (61) 98190-7881 · {EMAIL} · Instagram @psimateuslerbach
+- Contato: WhatsApp (61) 99295-4498 · {EMAIL} · Instagram @psimateuslerbach
 
 ## Páginas
 
